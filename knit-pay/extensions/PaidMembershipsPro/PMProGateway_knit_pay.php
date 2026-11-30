@@ -463,9 +463,18 @@ class PMProGateway_knit_pay extends PMProGateway {
 		global $knit_pay_redirect_url;
 
 		$this->config_id = self::pmpro_getOption( 'knit_pay_config_id' );
+
 		if ( is_array( $this->config_id ) ) {
-			$this->config_id = isset( $_POST['knit_pay_config_id'] ) ? sanitize_text_field( wp_unslash( $_POST['knit_pay_config_id'] ) ) : $this->config_id[0];
+			$allowed_config_ids = array_map( 'strval', $this->config_id );
+			$posted_config_id   = isset( $_POST['knit_pay_config_id'] ) ? sanitize_text_field( wp_unslash( $_POST['knit_pay_config_id'] ) ) : '';
+
+			if ( in_array( $posted_config_id, $allowed_config_ids, true ) ) {
+				$this->config_id = $posted_config_id;
+			} else {
+				$this->config_id = reset( $this->config_id );
+			}
 		}
+
 		// Use default gateway if no configuration has been set.
 		if ( empty( $this->config_id ) ) {
 			$this->config_id = get_option( 'pronamic_pay_config_id' );

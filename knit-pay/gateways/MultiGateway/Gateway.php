@@ -119,25 +119,35 @@ class Gateway extends Core_Gateway {
 	 *            Payment.
 	 */
 	public function update_status( Payment $payment ) {
-		$child_config_id = 0;
 		if ( ! isset( $_POST['child-config-id'] ) ) {
 			return;
 		}
 
 		$child_config_id = absint( $_POST['child-config-id'] );
+
+		if ( PaymentStatus::OPEN !== $payment->get_status() ) {
+			return;
+		}
+
+		$enabled_config_ids = array_map( 'absint', (array) $this->config->enabled_payment_gateways );
+
+		if ( ! in_array( $child_config_id, $enabled_config_ids, true ) ) {
+			return;
+		}
+
 		return $this->start_payment( $payment, $child_config_id );
 	}
 	
 	private function start_payment( Payment $payment, $child_config_id ) {
-		$payment->add_note( '"' . get_the_title( $child_config_id ) . '" Payment Gateway Configuration selected from "' . get_the_title( $payment->get_config_id() ) . '".' );
-
-		$payment->set_config_id( $child_config_id );
-		
 		$gateway = Plugin::get_gateway( $child_config_id );
-		
+
 		if ( ! $gateway ) {
 			return;
 		}
+
+		$payment->add_note( '"' . get_the_title( $child_config_id ) . '" Payment Gateway Configuration selected from "' . get_the_title( $payment->get_config_id() ) . '".' );
+
+		$payment->set_config_id( $child_config_id );
 		
 		// Mode.
 		$payment->set_mode( $gateway->get_mode() );
