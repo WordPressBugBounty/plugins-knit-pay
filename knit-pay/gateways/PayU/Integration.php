@@ -14,6 +14,8 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since 5.4.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'pay-u';
+
 	use IntegrationModeTrait;
 
 	/**
@@ -26,11 +28,11 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'pay-u',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'PayU India/PayUBiz',
-				'url'           => 'ttp://go.thearrangers.xyz/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'url'           => 'ttp://go.thelogicbridge.com/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'pay-u',
 				'supports'      => [
 					'webhook',
@@ -92,7 +94,7 @@ class Integration extends AbstractGatewayIntegration {
 				/* translators: 1: PayU */
 				__( 'Before proceeding, kindly create an account at %1$s if you don\'t have one already.%2$s', 'knit-pay-lang' ),
 				__( 'PayU', 'knit-pay-lang' ),
-				'<br><a class="button button-primary" target="_blank" href="http://go.thearrangers.xyz/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
+				'<br><a class="button button-primary" target="_blank" href="http://go.thelogicbridge.com/payu?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
                      role="button"><strong>Sign Up on PayU Live</strong></a>'
 			) . sprintf(
 					/* translators: 1: PayU */

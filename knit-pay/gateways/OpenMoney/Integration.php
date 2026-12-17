@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   5.3.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'open-money';
 	use IntegrationModeTrait;
 
 	/**
@@ -26,11 +27,11 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'open-money',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'Open Money',
 				'url'           => 'https://www.knitpay.org/integrate-open-money-payment-gateway-with-various-wordpress-plugins/?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'product_url'   => 'http://go.thelogicbridge.com/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'open-money',
 			]
 		);
@@ -79,7 +80,7 @@ class Integration extends AbstractGatewayIntegration {
 				/* translators: 1: Open Money */
 				__( 'Before proceeding, kindly create an account at %1$s if you don\'t have one already.%2$s', 'knit-pay-lang' ),
 				__( 'Open Money', 'knit-pay-lang' ),
-				'<br><a class="button button-primary" target="_blank" href="http://go.thearrangers.xyz/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
+				'<br><a class="button button-primary" target="_blank" href="http://go.thelogicbridge.com/open-money?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
                      role="button"><strong>Sign Up Now</strong></a>'
 			),
 		];

@@ -15,6 +15,7 @@ use KnitPay\Utils as KnitPayUtils;
  * @since   3.7.0
  */
 class Integration extends Stripe_Integration {
+	const GATEWAY_ID = 'stripe-connect';
 	const KNIT_PAY_STRIPE_CONNECT_PLATFORM_URL       = 'https://www.knitpay.org/stripe-connect-server/';
 	const STRIPE_CONNECT_APPLICATION_FEES_PERCENTAGE = 0.35;
 
@@ -29,9 +30,9 @@ class Integration extends Stripe_Integration {
 		$args = wp_parse_args( // TODO complete the array.
 			$args,
 			[
-				'id'          => 'stripe-connect',
+				'id'          => self::GATEWAY_ID,
 				'name'        => defined( 'KNIT_PAY_PRO' ) ? 'Stripe Connect' : 'Stripe Connect - For Indian Businesses',
-				'product_url' => 'http://go.thearrangers.xyz/stripe?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'product_url' => 'http://go.thelogicbridge.com/stripe?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'stripe-connect',
 			]
 		);

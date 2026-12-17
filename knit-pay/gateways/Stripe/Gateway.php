@@ -19,7 +19,6 @@ use KnitPay\Utils as KnitPayUtils;
 class Gateway extends Core_Gateway {
 	protected $config;
 
-	const NAME = 'stripe';
 
 	/**
 	 * Initializes an Stripe gateway

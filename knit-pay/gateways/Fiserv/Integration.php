@@ -16,6 +16,7 @@ use Pronamic\WordPress\Pay\Plugin;
  * @since   6.64.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'fiserv';
 	use IntegrationModeTrait;
 
 	/**
@@ -27,10 +28,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'fiserv',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Fiserv',
-				'url'         => 'http://go.thearrangers.xyz/fiserv?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/fiserv?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/fiserv?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/fiserv?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'fiserv',
 			]
 		);

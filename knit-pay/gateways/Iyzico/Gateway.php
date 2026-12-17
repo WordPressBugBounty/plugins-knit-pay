@@ -16,7 +16,6 @@ use KnitPay\Utils as KnitPayUtils;
 class Gateway extends Core_Gateway {
 
 
-	const NAME = 'iyzico';
 
 	/**
 	 * @var \Iyzipay\Options

@@ -17,6 +17,7 @@ use KnitPay\Utils as KnitPayUtils;
  * @since   2.3.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'ccavenue';
 	use IntegrationModeTrait;
 	
 	/**
@@ -28,10 +29,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'ccavenue',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'CCAvenue',
-				'url'         => 'http://go.thearrangers.xyz/ccavenue?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/ccavenue?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/ccavenue?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/ccavenue?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'ccavenue',
 			]
 		);

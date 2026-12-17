@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   3.3.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'sodexo';
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,9 +27,9 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'sodexo',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Sodexo',
-				'product_url' => 'http://go.thearrangers.xyz/sodexo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'product_url' => 'http://go.thelogicbridge.com/sodexo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'sodexo',
 			]
 		);

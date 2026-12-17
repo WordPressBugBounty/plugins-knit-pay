@@ -15,6 +15,8 @@ use Pronamic\WordPress\Pay\Payments\PaymentStatus;
  * @since   1.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'instamojo';
+
 	/**
 	 * Construct Instamojo integration.
 	 *
@@ -24,11 +26,11 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'instamojo',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'Instamojo',
-				'url'           => 'http://go.thearrangers.xyz/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=signup',
+				'url'           => 'http://go.thelogicbridge.com/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=signup',
 				'provider'      => 'instamojo',
 				'supports'      => [
 					'webhook',
@@ -36,7 +38,7 @@ class Integration extends AbstractGatewayIntegration {
 					'webhook_no_config',
 				],
 				// TODO:
-				// 'manual_url'    => \__( 'http://go.thearrangers.xyz/instamojo', 'knit-pay-lang' ),
+				// 'manual_url'    => \__( 'http://go.thelogicbridge.com/instamojo', 'knit-pay-lang' ),
 			]
 		);
 

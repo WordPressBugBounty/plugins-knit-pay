@@ -1,6 +1,7 @@
 <?php
 namespace KnitPay\Gateways\Easebuzz;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\Plugin;
 
 /**
@@ -20,6 +21,11 @@ class Listener {
 		$payment = get_pronamic_payment_by_transaction_id( \sanitize_text_field( \wp_unslash( $_POST['txnid'] ) ) );
 
 		if ( null === $payment ) {
+			exit;
+		}
+
+		// This listener must only update Easebuzz payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ Integration::GATEWAY_ID ] ) ) {
 			exit;
 		}
 

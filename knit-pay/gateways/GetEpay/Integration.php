@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   8.87.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'get-epay';
 	use IntegrationModeTrait;
 
 	/**
@@ -25,7 +26,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'get-epay',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'Get ePay',
 				'provider' => 'get-epay',
 			]

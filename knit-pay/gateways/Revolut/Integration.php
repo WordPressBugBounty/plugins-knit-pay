@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   8.98.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'revolut';
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'revolut',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Revolut',
 				'provider'    => 'revolut',
 				'product_url' => 'https://www.revolut.com/business/online-payments',

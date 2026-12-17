@@ -14,6 +14,8 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   1.2.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'easebuzz';
+
 	use IntegrationModeTrait;
 
 	/**
@@ -25,18 +27,18 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'easebuzz',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'Easebuzz',
-				'url'           => 'http://go.thearrangers.xyz/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'url'           => 'http://go.thelogicbridge.com/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'easebuzz',
 				'supports'      => [
 					'webhook',
 					'webhook_log',
 					'webhook_no_config',
 				],
-				// 'manual_url'    => \__( 'http://go.thearrangers.xyz/easebuzz', 'knit-pay-lang' ),
+				// 'manual_url'    => \__( 'http://go.thelogicbridge.com/easebuzz', 'knit-pay-lang' ),
 			]
 		);
 
@@ -66,7 +68,7 @@ class Integration extends AbstractGatewayIntegration {
 				/* translators: 1: Easebuzz */
 				__( 'Before proceeding, kindly create an account at %1$s if you don\'t have one already.%2$s', 'knit-pay-lang' ),
 				__( 'Easebuzz', 'knit-pay-lang' ),
-				'<br><a class="button button-primary" target="_blank" href="http://go.thearrangers.xyz/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
+				'<br><a class="button button-primary" target="_blank" href="http://go.thelogicbridge.com/easebuzz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=help-signup"
                      role="button"><strong>Sign Up Now</strong></a>'
 			),
 		];

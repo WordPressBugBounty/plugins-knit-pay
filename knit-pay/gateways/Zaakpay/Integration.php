@@ -16,6 +16,7 @@ use Pronamic\WordPress\Pay\Plugin;
  * @since   6.66.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'zaakpay';
 	use IntegrationModeTrait;
 	
 	/**
@@ -27,10 +28,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'zaakpay',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Zaakpay',
-				'url'         => 'http://go.thearrangers.xyz/zaakpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/zaakpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/zaakpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/zaakpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'zaakpay',
 			]
 		);

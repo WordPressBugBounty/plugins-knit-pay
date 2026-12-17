@@ -19,6 +19,7 @@ class Integration extends IntegrationOAuthClient {
 	use IntegrationModeTrait;
 
 	const PARTNER_ATTRIBUTION_ID = 'LogicBridgeTechnoMartLLP_SI';
+	const GATEWAY_ID             = 'paypal';
 
 	/**
 	 * Construct PayPal integration.
@@ -29,10 +30,10 @@ class Integration extends IntegrationOAuthClient {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'paypal',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'PayPal',
-				'url'         => 'http://go.thearrangers.xyz/paypal?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/paypal?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/paypal?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/paypal?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'paypal',
 				'supports'    => [
 					'webhook',

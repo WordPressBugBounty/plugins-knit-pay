@@ -3,6 +3,7 @@ namespace KnitPay\Gateways\PayPal;
 
 use WP_Error;
 use Exception;
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\Plugin;
 
 /**
@@ -134,6 +135,11 @@ class Webhook extends Gateway {
 		}
 
 		if ( null === $payment ) {
+			exit;
+		}
+
+		// This listener must only update PayPal payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ Integration::GATEWAY_ID ] ) ) {
 			exit;
 		}
 

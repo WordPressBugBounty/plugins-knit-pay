@@ -1,6 +1,7 @@
 <?php
 namespace KnitPay\Gateways\CMI;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\Plugin;
 use Pronamic\WordPress\Pay\Payments\PaymentStatus;
 
@@ -22,6 +23,12 @@ class Listener {
 		$payment = get_pronamic_payment_by_transaction_id( $oid );
 
 		if ( null === $payment ) {
+			echo 'FAILURE';
+			exit;
+		}
+
+		// This listener must only update CMI payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ Integration::GATEWAY_ID ] ) ) {
 			echo 'FAILURE';
 			exit;
 		}

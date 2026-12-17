@@ -15,6 +15,7 @@ use KnitPay\Gateways\IntegrationOAuthClient;
  * @since   9.0.0.0
  */
 class Integration extends IntegrationOAuthClient {
+	const GATEWAY_ID = 'zoho-pay';
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,7 +27,7 @@ class Integration extends IntegrationOAuthClient {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'           => 'zoho-pay',
+				'id'           => self::GATEWAY_ID,
 				'name'         => 'Zoho Pay',
 				'gateway_name' => 'Zoho Pay', // Set this if display name and actual name are different.
 				'provider'     => 'zoho-pay',

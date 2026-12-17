@@ -13,6 +13,7 @@ use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
  * @since   5.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'fygaro';
 	/**
 	 * Construct Fygaro integration.
 	 *
@@ -22,7 +23,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'fygaro',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Fygaro',
 				'product_url' => 'https://fygaro.com/en/app/dashboard/',
 				'provider'    => 'fygaro',

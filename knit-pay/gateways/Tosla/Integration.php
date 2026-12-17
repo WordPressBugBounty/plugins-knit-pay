@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   9.6.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'tosla';
 	use IntegrationModeTrait;
 
 	/**
@@ -25,7 +26,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'tosla',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'Tosla',
 				'url'      => 'https://tosla.com/',
 				'provider' => 'tosla',

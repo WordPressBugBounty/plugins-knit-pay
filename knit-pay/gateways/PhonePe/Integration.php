@@ -15,6 +15,7 @@ use KnitPay\Utils;
  * @since   8.73.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'phonepe';
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'phonepe',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'PhonePe PG',
 				'provider' => 'phonepe',
 				'supports' => [

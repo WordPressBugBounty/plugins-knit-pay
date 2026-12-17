@@ -15,6 +15,9 @@ use KnitPay\Gateways\IntegrationOAuthClient;
  * @since   2.4
  */
 class Integration extends IntegrationOAuthClient {
+	const GATEWAY_ID  = 'cashfree';
+	const GATEWAY_IDS = [ 'cashfree', 'cashfree-pro' ];
+
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,12 +29,12 @@ class Integration extends IntegrationOAuthClient {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'cashfree',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'Cashfree - Easy Connect',
 				'gateway_name'  => 'Cashfree', // Set this if display name and actual name are different.
-				'url'           => 'http://go.thearrangers.xyz/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'url'           => 'http://go.thelogicbridge.com/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/cashfree?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'cashfree',
 				'supports'      => [
 					'webhook',

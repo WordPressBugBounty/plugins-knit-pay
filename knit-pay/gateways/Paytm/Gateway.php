@@ -22,7 +22,6 @@ class Gateway extends Core_Gateway {
 	private $config;
 	private $api;
 
-	const NAME = 'paytm';
 
 	/**
 	 * Initializes an Paytm gateway

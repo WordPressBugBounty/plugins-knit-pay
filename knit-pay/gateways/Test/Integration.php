@@ -13,6 +13,7 @@ use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
  * @since   2.5.4
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'test';
 	/**
 	 * Construct Test integration.
 	 *
@@ -22,7 +23,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'test',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Test',
 				'product_url' => 'https://www.knitpay.org/indian-payment-gateways-supported-in-knit-pay/',
 				'provider'    => 'test',

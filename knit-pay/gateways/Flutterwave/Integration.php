@@ -14,6 +14,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   4.8.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'flutterwave';
 	/**
 	 * Construct Flutterwave integration.
 	 *
@@ -23,7 +24,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'flutterwave',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Flutterwave',
 				'product_url' => 'https://www.flutterwave.com',
 				'provider'    => 'flutterwave',

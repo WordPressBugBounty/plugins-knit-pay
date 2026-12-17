@@ -15,6 +15,8 @@ use KnitPay\Gateways\Integration as KnitPayGatewayIntegration;
  * @since   9.2.0.0
  */
 class Integration extends KnitPayGatewayIntegration {
+	const GATEWAY_ID = 'pesapal';
+
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,7 +28,7 @@ class Integration extends KnitPayGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'pesapal',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Pesapal',
 				'provider'    => 'pesapal',
 				'product_url' => 'https://www.pesapal.com',

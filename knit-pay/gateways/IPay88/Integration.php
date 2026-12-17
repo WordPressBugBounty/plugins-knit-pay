@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   8.96.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'ipay88';
 	use IntegrationModeTrait;
 	
 	/**
@@ -25,7 +26,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'ipay88',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'iPay88',
 				'provider' => 'ipay88',
 				'supports' => [

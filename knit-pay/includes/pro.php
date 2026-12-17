@@ -5,6 +5,8 @@ use Pronamic\WordPress\Pay\Payments\FailureReason;
 use Pronamic\WordPress\Pay\Payments\Payment;
 
 class KnitPayPro {
+	const CONNECTION_TIMEOUT = 10;
+
 	function __construct() {
 		add_action( 'pronamic_payment_status_update', [ $this, 'knit_pay_pro_payment_status_update' ] );
 		add_action( 'knit_pay_pro_payment_success', [ $this, 'knit_pay_pro_payment_success' ] );
@@ -121,6 +123,7 @@ class KnitPayPro {
 						'X-RapidAPI-Host' => KNIT_PAY_PRO_RAPIDAPI_HOST,
 						'X-RapidAPI-Key'  => get_option( 'knit_pay_pro_setup_rapidapi_key' ),
 					],
+					'timeout' => self::CONNECTION_TIMEOUT, // phpcs:ignore WordPressVIPMinimum.Performance.RemoteRequestTimeout.timeout_timeout -- RapidAPI needs adequate time to respond.
 				]
 			);
 

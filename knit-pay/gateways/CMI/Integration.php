@@ -14,6 +14,8 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   7.71.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'cmi';
+
 	use IntegrationModeTrait;
 	
 	/**
@@ -25,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'cmi',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'CMI aka Maroc Telecommerce',
 				'url'         => 'https://www.cmi.co.ma/',
 				'product_url' => 'https://www.cmi.co.ma/',

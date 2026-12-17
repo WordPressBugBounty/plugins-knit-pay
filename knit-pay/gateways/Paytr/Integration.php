@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   8.86.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'paytr';
 	use IntegrationModeTrait;
 
 	/**
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'paytr',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'PayTR',
 				'provider' => 'paytr',
 				'supports' => [

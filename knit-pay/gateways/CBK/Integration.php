@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   6.68.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'cbk';
 	use IntegrationModeTrait;
 	
 	/**
@@ -25,10 +26,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'cbk',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Commercial Bank of Kuwait - Al-Tijari',
-				'url'         => 'http://go.thearrangers.xyz/cbk?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/cbk?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/cbk?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/cbk?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'cbk',
 			]
 		);

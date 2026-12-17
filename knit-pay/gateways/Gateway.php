@@ -148,8 +148,21 @@ class Gateway extends Core_Gateway {
 		exit;
 	}
 
-	private function check_complete( $payment ) {
-		if ( PaymentStatus::SUCCESS === $payment->get_status() || PaymentStatus::EXPIRED === $payment->get_status() ) {
+	/**
+	 * Check whether the payment page must not be shown for this payment.
+	 *
+	 * Gateways that allow retrying cancelled or failed payments can override
+	 * this method to keep their payment page available for those statuses.
+	 *
+	 * @param Payment $payment Payment.
+	 * @return bool
+	 */
+	protected function should_redirect_away_from_payment_page( $payment ) {
+		return PaymentStatus::SUCCESS === $payment->get_status() || PaymentStatus::EXPIRED === $payment->get_status();
+	}
+
+	protected function check_complete( $payment ) {
+		if ( $this->should_redirect_away_from_payment_page( $payment ) ) {
 			if ( $payment->get_meta( 'rest_redirect_url' ) ) {
 				// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Admin-configured external redirect URL; wp_safe_redirect would block it.
 				wp_redirect( $payment->get_return_redirect_url() );

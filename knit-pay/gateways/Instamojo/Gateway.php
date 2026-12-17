@@ -24,8 +24,6 @@ use Pronamic\WordPress\Pay\Refunds\Refund;
  * @since 1.0.0
  */
 class Gateway extends Core_Gateway {
-	// TODO use instead of NAME \get_post_meta( $config_id, '_pronamic_gateway_id', true );
-	const NAME = 'instamojo';
 
 	private $instamojo_api;
 	
@@ -181,7 +179,7 @@ class Gateway extends Core_Gateway {
 
 		$instamojo_data = [
 			'hide_top_bar'         => 'hide' === $this->config->top_bar_mode,
-			'instamojo_signup_url' => 'http://go.thearrangers.xyz/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=storefront&utm_content=powered-by',
+			'instamojo_signup_url' => 'http://go.thelogicbridge.com/instamojo?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=storefront&utm_content=powered-by',
 			'action_url'           => $payment->get_meta( 'instamojo_action_url' ),
 			'cancel_url'           => add_query_arg( 'cancelled', true, $payment->get_return_url() ),
 			'payment_method'       => PaymentMethods::transform( $payment->get_payment_method() ),

@@ -4,7 +4,7 @@ Tags: paypal, razorpay, cashfree, payment, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 9.6.8.2
+Stable tag: 9.6.9.0
 License: GPL-3.0-or-later
 
 Seamlessly integrates 500+ payment gateways, including Cashfree, Instamojo, PayPal, Razorpay, and SSLCommerz, with over 100 WordPress plugins.
@@ -291,7 +291,7 @@ https://www.youtube.com/watch?v=vWxSqhSVCQE
 
 = Membership and Content Protection =
 * ProfilePress
-* [Paid Memberships Pro | PMPro](http://go.thearrangers.xyz/paidmembershipspro)
+* [Paid Memberships Pro | PMPro](http://go.thelogicbridge.com/paidmembershipspro)
 * MemberPress (Try it for free with **Knit Pay - Pro**)
 * Restrict Content Pro (Try it for free with **Knit Pay - Pro**)
 * Indeed Ultimate Membership Pro by azzaroco (Try it for free with **Knit Pay - Pro**)

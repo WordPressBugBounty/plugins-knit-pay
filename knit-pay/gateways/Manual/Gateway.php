@@ -90,26 +90,49 @@ class Gateway extends Core_Gateway {
 	}
 
 	/**
+	 * Check whether the payment page must not be shown for this payment.
+	 *
+	 * This gateway has no provider API to re-check or retry a payment. Only an
+	 * OPEN payment can be confirmed or cancelled by the customer.
+	 *
+	 * @param Payment $payment Payment.
+	 * @return bool
+	 */
+	protected function should_redirect_away_from_payment_page( $payment ) {
+		return PaymentStatus::OPEN !== $payment->get_status();
+	}
+
+	/**
 	 * Update status of the specified payment.
 	 *
 	 * @param Payment $payment
 	 *            Payment.
 	 */
 	public function update_status( Payment $payment ) {
-		$pay_action = filter_input( INPUT_POST, 'pay', FILTER_SANITIZE_STRING );
-		if ( empty( $pay_action ) ) {
+		if ( PaymentStatus::OPEN !== $payment->get_status() ) {
 			return;
 		}
 
-		switch ( $pay_action ) {
-			case 'Paid':
-				$payment->set_status( PaymentStatus::ON_HOLD );
-				break;
-			case 'Cancel':
-				$payment->set_status( PaymentStatus::CANCELLED );
-				break;
-			default:
-				$payment->set_status( PaymentStatus::FAILURE );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Per-payment return key, not a form nonce.
+		$key = isset( $_GET['key'] ) ? \sanitize_text_field( \wp_unslash( $_GET['key'] ) ) : '';
+
+		if ( '' === $key || ! \hash_equals( (string) $payment->get_key(), $key ) ) {
+			return;
 		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by the per-payment return key above.
+		$pay_action = isset( $_POST['pay'] ) ? \sanitize_text_field( \wp_unslash( $_POST['pay'] ) ) : '';
+
+		// A bare return or page refresh must not change the payment.
+		if ( '' === $pay_action ) {
+			return;
+		}
+
+		$new_status = [
+			\__( 'Paid', 'knit-pay-lang' )   => PaymentStatus::ON_HOLD,
+			\__( 'Cancel', 'knit-pay-lang' ) => PaymentStatus::CANCELLED,
+		][ $pay_action ] ?? PaymentStatus::FAILURE;
+
+		$payment->set_status( $new_status );
 	}
 }

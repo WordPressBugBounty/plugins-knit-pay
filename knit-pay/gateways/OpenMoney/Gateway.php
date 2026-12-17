@@ -20,7 +20,6 @@ class Gateway extends Core_Gateway {
 	private $config;
 	private $api;
 
-	const NAME = 'open-money';
 
 	/**
 	 * Initializes an Open Money gateway

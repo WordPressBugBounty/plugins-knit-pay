@@ -19,7 +19,6 @@ class Gateway extends Core_Gateway {
 	private $config;
 	private $test_mode;
 
-	const NAME = 'elavon-converge';
 
 	/**
 	 * Initializes an Elavon Converge gateway

@@ -13,6 +13,7 @@ use KnitPay\Gateways\Integration as BaseIntegration;
  * @since   8.79.3.0
  */
 class Integration extends BaseIntegration {
+	const GATEWAY_ID = 'other';
 	/**
 	 * Construct Test integration.
 	 *
@@ -22,7 +23,7 @@ class Integration extends BaseIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'other',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Other Payment Providers',
 				'product_url' => KNITPAY_GLOBAL_GATEWAY_LIST_URL,
 				'provider'    => 'other',

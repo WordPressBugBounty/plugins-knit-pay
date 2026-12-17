@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   4.9.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'paytm';
 	use IntegrationModeTrait;
 
 	/**
@@ -25,9 +26,9 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'paytm',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Paytm',
-				'product_url' => 'http://go.thearrangers.xyz/paytm?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'product_url' => 'http://go.thelogicbridge.com/paytm?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'paytm',
 			]
 		);

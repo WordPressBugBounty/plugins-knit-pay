@@ -17,6 +17,7 @@ use KnitPay\Utils as KnitPayUtils;
  * @since   1.7.0
  */
 class Integration extends IntegrationOAuthClient {
+	const GATEWAY_ID = 'razorpay';
 	use IntegrationModeTrait;
 
 	/**
@@ -28,12 +29,12 @@ class Integration extends IntegrationOAuthClient {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'razorpay',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'Razorpay - Easy Connect',
 				'gateway_name'  => 'Razorpay', // Set this if display name and actual name are different.
-				'url'           => 'http://go.thearrangers.xyz/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'url'           => 'http://go.thelogicbridge.com/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/razorpay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'razorpay',
 				'supports'      => [
 					'webhook',

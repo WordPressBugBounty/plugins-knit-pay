@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   5.7.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'sbi-e-pay';
 	/**
 	 * REST route namespace.
 	 *
@@ -32,9 +33,9 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'sbi-e-pay',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'SBIePay',
-				'product_url' => 'http://go.thearrangers.xyz/sbiepay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'product_url' => 'http://go.thelogicbridge.com/sbiepay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'sbi-e-pay',
 				'supports'    => [
 					'webhook',

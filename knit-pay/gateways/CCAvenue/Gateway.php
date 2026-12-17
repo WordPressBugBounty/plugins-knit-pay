@@ -20,7 +20,6 @@ use KnitPay\Utils as KnitPayUtils;
  * @since 2.3.0
  */
 class Gateway extends Core_Gateway {
-	const NAME = 'ccavenue';
 
 	private $config;
 	private $api;

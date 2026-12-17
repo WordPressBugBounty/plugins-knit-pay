@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * @since   5.2.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'paymark-oe';
 	use IntegrationModeTrait;
 	
 	/**
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'paymark-oe',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'Paymark - Online EFTPOS',
 				'provider' => 'paymark-oe',
 			]

@@ -22,7 +22,6 @@ class Gateway extends Core_Gateway {
 	private $test_mode;
 	private $api;
 
-	const NAME = 'sodexo';
 
 	/**
 	 * Initializes an Sodexo gateway

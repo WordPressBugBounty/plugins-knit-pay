@@ -19,11 +19,11 @@ return array(
 		'path'    => $vendorDir . '/symfony/deprecation-contracts/function.php'
 	),
 	'0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => array(
-		'version' => '1.43.3.0',
+		'version' => '1.44.1.0',
 		'path'    => $vendorDir . '/symfony/polyfill-mbstring/bootstrap.php'
 	),
 	'662a729f963d39afe703c9d9b7ab4a8c' => array(
-		'version' => '1.43.0.0',
+		'version' => '1.44.1.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/bootstrap.php'
 	),
 	'8cff32064859f4559445b89279f3199c' => array(
@@ -31,7 +31,7 @@ return array(
 		'path'    => $vendorDir . '/php-http/message/src/filters.php'
 	),
 	'13906c19e3d8fcd1341b24ed4d51cf72' => array(
-		'version' => '2.9.3.0',
+		'version' => '2.9.4.0',
 		'path'    => $vendorDir . '/razorpay/razorpay/Deprecated.php'
 	),
 );

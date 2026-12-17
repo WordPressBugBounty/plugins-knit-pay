@@ -19,6 +19,7 @@ use Exception;
  * @since   4.1.0
  */
 class Integration extends KnitPayGatewayIntegration {
+	const GATEWAY_ID = 'upi-qr';
 	const HIDE_FIELD          = '0';
 	const SHOW_FIELD          = '1';
 	const SHOW_REQUIRED_FIELD = '2';
@@ -32,7 +33,7 @@ class Integration extends KnitPayGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'upi-qr',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'UPI QR (Unstable)',
 				'url'      => 'https://www.knitpay.org/',
 				'provider' => 'upi-qr',

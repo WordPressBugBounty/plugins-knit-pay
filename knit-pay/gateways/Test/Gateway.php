@@ -17,7 +17,6 @@ use Exception;
  */
 class Gateway extends Easebuzz_Gateway {
 
-	const NAME = 'test';
 
 	/**
 	 * Constructs and initializes an Test gateway

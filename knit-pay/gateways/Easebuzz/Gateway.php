@@ -23,7 +23,6 @@ class Gateway extends Core_Gateway {
 
 	private $env;
 
-	const NAME = 'easebuzz';
 
 	/**
 	 * Initializes an Easebuzz gateway

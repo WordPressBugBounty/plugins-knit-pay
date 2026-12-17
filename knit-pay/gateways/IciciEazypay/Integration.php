@@ -2,6 +2,7 @@
 
 namespace KnitPay\Gateways\IciciEazypay;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
 use Pronamic\WordPress\Pay\Plugin;
 
@@ -14,6 +15,8 @@ use Pronamic\WordPress\Pay\Plugin;
  * @since   6.62.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'icici-eazypay';
+
 	/**
 	 * Construct ICICI Eazypay integration.
 	 *
@@ -23,11 +26,11 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'            => 'icici-eazypay',
+				'id'            => self::GATEWAY_ID,
 				'name'          => 'ICICI Eazypay',
-				'url'           => 'http://go.thearrangers.xyz/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url'   => 'http://go.thearrangers.xyz/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
-				'dashboard_url' => 'http://go.thearrangers.xyz/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
+				'url'           => 'http://go.thelogicbridge.com/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url'   => 'http://go.thelogicbridge.com/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'dashboard_url' => 'http://go.thelogicbridge.com/icici-eazypay?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=dashboard-url',
 				'provider'      => 'icici-eazypay',
 			]
 		);
@@ -166,6 +169,11 @@ class Integration extends AbstractGatewayIntegration {
 		$payment = get_pronamic_payment_by_transaction_id( $mandatory_fields[0] );
 
 		if ( null === $payment ) {
+			return;
+		}
+
+		// This return handler must only update ICICI Eazypay payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ self::GATEWAY_ID ] ) ) {
 			return;
 		}
 

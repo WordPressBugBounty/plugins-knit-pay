@@ -16,6 +16,7 @@ use Pronamic\WordPress\Pay\Plugin;
  * @since   8.82.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'payrexx';
 	use IntegrationModeTrait;
 	
 	/**
@@ -27,10 +28,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'payrexx',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Payrexx',
-				'url'         => 'http://go.thearrangers.xyz/payrexx?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/payrexx?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/payrexx?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/payrexx?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'payrexx',
 			]
 		);

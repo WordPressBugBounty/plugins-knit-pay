@@ -18,7 +18,6 @@ use KnitPay\Utils as KnitPayUtils;
 class Gateway extends Core_Gateway {
 	private $config;
 
-	const NAME = 'ebs';
 
 	const PAYMENT_URL = 'https://secure.ebs.in/pg/ma/payment/request';
 

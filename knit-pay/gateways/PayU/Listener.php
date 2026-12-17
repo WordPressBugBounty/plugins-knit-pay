@@ -1,6 +1,7 @@
 <?php
 namespace KnitPay\Gateways\PayU;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\Plugin;
 
 /**
@@ -27,6 +28,11 @@ class Listener {
 		$payment = get_pronamic_payment_by_transaction_id( $post_array['txnid'] );
 
 		if ( null === $payment ) {
+			exit;
+		}
+
+		// This listener must only update PayU payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ Integration::GATEWAY_ID ] ) ) {
 			exit;
 		}
 

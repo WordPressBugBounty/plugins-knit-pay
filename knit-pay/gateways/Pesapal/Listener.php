@@ -2,6 +2,7 @@
 
 namespace KnitPay\Gateways\Pesapal;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\Plugin;
 
 /**
@@ -52,6 +53,11 @@ class Listener {
 		$payment = get_pronamic_payment_by_transaction_id( $order_tracking_id );
 
 		if ( null === $payment ) {
+			exit;
+		}
+
+		// This listener must only update Pesapal payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ Integration::GATEWAY_ID ] ) ) {
 			exit;
 		}
 

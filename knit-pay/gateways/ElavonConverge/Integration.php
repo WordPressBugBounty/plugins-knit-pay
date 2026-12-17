@@ -15,6 +15,7 @@ use Pronamic\WordPress\Pay\Payments\PaymentStatus;
  * @since   4.3.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'elavon-converge';
 	use IntegrationModeTrait;
 
 	/**
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'elavon-converge',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Elavon - Converge',
 				'product_url' => '',
 				'provider'    => 'elavon-converge',

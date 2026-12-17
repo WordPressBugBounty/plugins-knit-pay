@@ -13,6 +13,7 @@ use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
  * @since   4.5.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'manual';
 	/**
 	 * Construct Manual Gateway integration.
 	 *
@@ -22,7 +23,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'manual',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'Manual (not recommended)',
 				'provider' => 'manual',
 			]

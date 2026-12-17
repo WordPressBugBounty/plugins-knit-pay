@@ -23,7 +23,6 @@ class Gateway extends Core_Gateway {
 	private $test_mode;
 	private $config;
 
-	const NAME = 'cashfree';
 
 	/**
 	 * Initializes an Cashfree gateway

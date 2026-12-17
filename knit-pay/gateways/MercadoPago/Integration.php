@@ -14,6 +14,7 @@ use KnitPay\Gateways\IntegrationModeTrait;
  * @since   8.88.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'mercado-pago';
 	use IntegrationModeTrait;
 	
 	/**
@@ -25,7 +26,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'mercado-pago',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'Mercado Pago',
 				'provider' => 'mercado-pago',
 			]

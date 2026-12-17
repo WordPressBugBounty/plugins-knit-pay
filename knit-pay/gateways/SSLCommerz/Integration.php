@@ -16,6 +16,7 @@ use Pronamic\WordPress\Pay\Plugin;
  * @since   8.80.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'sslcommerz';
 	use IntegrationModeTrait;
 
 	/**
@@ -27,10 +28,10 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'sslcommerz',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'SSLCommerz (Bangladesh)',
-				'url'         => 'http://go.thearrangers.xyz/sslcommerz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
-				'product_url' => 'http://go.thearrangers.xyz/sslcommerz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
+				'url'         => 'http://go.thelogicbridge.com/sslcommerz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=',
+				'product_url' => 'http://go.thelogicbridge.com/sslcommerz?utm_source=knit-pay&utm_medium=ecommerce-module&utm_campaign=module-admin&utm_content=product-url',
 				'provider'    => 'sslcommerz',
 			]
 		);

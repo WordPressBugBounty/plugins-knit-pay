@@ -17,6 +17,7 @@ use KnitPay\Utils as KnitPayUtils;
  * @since   4.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'multi-gateway';
 	/**
 	 * Construct Multi Gateway integration.
 	 *
@@ -26,7 +27,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'multi-gateway',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Multi Gateway',
 				'product_url' => 'https://www.knitpay.org/indian-payment-gateways-supported-in-knit-pay/',
 				'provider'    => 'multi-gateway',

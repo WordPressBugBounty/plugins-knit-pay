@@ -2,6 +2,7 @@
 
 namespace KnitPay\Gateways\HdfcSmartGateway;
 
+use KnitPay\PaymentGuard;
 use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
 use KnitPay\Gateways\IntegrationModeTrait;
 use Pronamic\WordPress\Pay\Payments\Payment;
@@ -17,6 +18,7 @@ use Pronamic\WordPress\Pay\Plugin;
  */
 class Integration extends AbstractGatewayIntegration {
 	use IntegrationModeTrait;
+	const GATEWAY_ID = 'hdfc-smart-gateway';
 
 	/**
 	 * Construct HDFC Smart Gateway integration.
@@ -27,7 +29,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'       => 'hdfc-smart-gateway',
+				'id'       => self::GATEWAY_ID,
 				'name'     => 'HDFC Smart Gateway',
 				'provider' => 'hdfc-smart-gateway',
 			]
@@ -124,7 +126,7 @@ class Integration extends AbstractGatewayIntegration {
 	}
 
 	public static function handle_returns() {
-		if ( ! ( filter_has_var( INPUT_POST, 'kp_hdfc_smart_gateway_payment_id' ) ) ) {
+		if ( ! filter_has_var( INPUT_POST, 'kp_hdfc_smart_gateway_payment_id' ) || ! isset( $_POST['order_id'] ) ) {
 			return;
 		}
 
@@ -133,6 +135,11 @@ class Integration extends AbstractGatewayIntegration {
 		$payment = get_pronamic_payment_by_transaction_id( $transaction_id );
 
 		if ( null === $payment ) {
+			return;
+		}
+
+		// This return handler must only update HDFC SmartGateway payments.
+		if ( ! PaymentGuard::is_from_allowed_gateway( $payment, [ self::GATEWAY_ID ] ) ) {
 			return;
 		}
 

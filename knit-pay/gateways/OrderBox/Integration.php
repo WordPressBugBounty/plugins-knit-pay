@@ -20,6 +20,7 @@ use KnitPay\Utils as KnitPayUtils;
  * @since   6.65.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'orderbox';
 	/**
 	 * Construct Orderbox integration.
 	 *
@@ -29,7 +30,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'orderbox',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'Order Box',
 				'product_url' => '',
 				'provider'    => 'orderbox',

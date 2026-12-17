@@ -28,7 +28,6 @@ use Razorpay\Api\Errors\Error;
 class Gateway extends Core_Gateway {
 	public $config;
 
-	const NAME                  = 'razorpay';
 	const STANDARD_CHECKOUT_URL = 'https://api.razorpay.com/v1/checkout/hosted';
 	const HOSTED_CHECKOUT_URL   = 'https://api.razorpay.com/v1/checkout/embedded';
 

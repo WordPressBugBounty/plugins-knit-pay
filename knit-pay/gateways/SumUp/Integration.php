@@ -13,6 +13,7 @@ use Pronamic\WordPress\Pay\AbstractGatewayIntegration;
  * @since   8.91.0.0
  */
 class Integration extends AbstractGatewayIntegration {
+	const GATEWAY_ID = 'sumup';
 	/**
 	 * Construct SumUp integration.
 	 *
@@ -22,7 +23,7 @@ class Integration extends AbstractGatewayIntegration {
 		$args = wp_parse_args(
 			$args,
 			[
-				'id'          => 'sumup',
+				'id'          => self::GATEWAY_ID,
 				'name'        => 'SumUp',
 				'provider'    => 'sumup',
 				'url'         => 'https://sumup.com/',
