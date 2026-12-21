@@ -37,9 +37,6 @@ class Admin {
 
 		// Filters.
 		add_filter( 'gform_custom_merge_tags', [ __CLASS__, 'custom_merge_tags' ], 10 );
-
-		// Actions - AJAX.
-		add_action( 'wp_ajax_gf_get_form_data', [ __CLASS__, 'ajax_get_form_data' ] );
 	}
 
 	/**
@@ -244,17 +241,6 @@ class Admin {
 		wp_safe_redirect( $url );
 
 		exit;
-	}
-
-	/**
-	 * Handle AJAX request get form data
-	 */
-	public static function ajax_get_form_data() {
-		$form_id = \filter_input( INPUT_GET, 'formId', \FILTER_SANITIZE_NUMBER_INT );
-
-		$data = RGFormsModel::get_form_meta( $form_id );
-
-		wp_send_json_success( $data );
 	}
 
 	/**

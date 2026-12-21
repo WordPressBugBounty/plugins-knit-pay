@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => '9.6.x-dev',
         'version' => '9.6.9999999.9999999-dev',
-        'reference' => '61b342fa06e6669bb5eefeadfeed53b3bc3820fc',
+        'reference' => '9300981a5a122422a1293cfc0336639e69d46636',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => '9.6.x-dev',
             'version' => '9.6.9999999.9999999-dev',
-            'reference' => '61b342fa06e6669bb5eefeadfeed53b3bc3820fc',
+            'reference' => '9300981a5a122422a1293cfc0336639e69d46636',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -416,7 +416,7 @@
         'wp-pay-extensions/gravityforms' => array(
             'pretty_version' => 'dev-knitpay-master',
             'version' => 'dev-knitpay-master',
-            'reference' => '3207b1a34a1aa492f9f1ebc7d32c867c1a2707fc',
+            'reference' => '1979980863060319c9e590e8b616583924dc93a5',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../packages/wp-pay-extensions/gravityforms',
             'aliases' => array(
