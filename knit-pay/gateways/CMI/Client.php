@@ -57,6 +57,11 @@ class Client {
 			throw new Exception( esc_html( $response->get_error_message() ) );
 		}
 
+		$status_code = wp_remote_retrieve_response_code( $response );
+		if ( $status_code >= 400 ) {
+			throw new Exception( 'Unexpected HTTP status code from CMI: ' . (int) $status_code );
+		}
+
 		// Get response body
 		$body = wp_remote_retrieve_body( $response );
 
@@ -77,7 +82,15 @@ class Client {
 			throw new Exception( esc_html( $result['ErrMsg'] ) );
 		}
 
+		if ( ! isset( $result['Extra']['TRX1'] ) || ! is_string( $result['Extra']['TRX1'] ) ) {
+			throw new Exception( 'Invalid response from CMI' );
+		}
+
 		$order_status = explode( "\t", $result['Extra']['TRX1'] );
+
+		if ( ! isset( $order_status[9] ) ) {
+			throw new Exception( 'Invalid response from CMI' );
+		}
 
 		return array_merge(
 			$order_status,

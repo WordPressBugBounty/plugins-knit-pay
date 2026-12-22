@@ -19,7 +19,7 @@ class Gateway extends Core_Gateway {
 	/**
 	 * CMI Client.
 	 *
-	 * @var CmiClient
+	 * @var Client
 	 */
 	private $cmi_client;
 
@@ -135,21 +135,7 @@ class Gateway extends Core_Gateway {
 			return;
 		}
 
-		if ( filter_has_var( INPUT_POST, 'HASH' ) ) {
-			$stream      = fopen( 'php://input', 'rb' );
-			$post_string = stream_get_contents( $stream );
-			fclose( $stream );
-
-			// Convert Query String to Array.
-			parse_str( $post_string, $order_status );
-
-			if ( $this->cmi_client->generate_hash( $order_status ) !== $order_status['HASH'] ) {
-				$payment->add_note( 'Hash missmatch.' );
-				return;
-			}
-		} else {
-			$order_status = $this->cmi_client->get_order_status( $payment->get_transaction_id() );
-		}
+		$order_status = $this->cmi_client->get_order_status( $payment->get_transaction_id() );
 
 		$payment->add_note( '<strong>CMI Response:</strong><br><pre>' . wp_json_encode( $order_status, JSON_PRETTY_PRINT ) . '</pre><br>' );
 

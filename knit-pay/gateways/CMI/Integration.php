@@ -113,6 +113,7 @@ class Integration extends AbstractGatewayIntegration {
 			'title'    => __( 'Username', 'knit-pay-lang' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
+			'required' => true,
 		];
 
 		// Password.
@@ -122,6 +123,7 @@ class Integration extends AbstractGatewayIntegration {
 			'title'    => __( 'Password', 'knit-pay-lang' ),
 			'type'     => 'password',
 			'classes'  => [ 'regular-text', 'code' ],
+			'required' => true,
 		];
 
 		// Return fields.
