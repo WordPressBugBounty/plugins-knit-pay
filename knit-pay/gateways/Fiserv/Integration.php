@@ -102,6 +102,7 @@ class Integration extends AbstractGatewayIntegration {
 				'regular-text',
 				'code',
 			],
+			'required'    => true,
 			'description' => 'This is a unique identifier provided by the payment gateway, which will be provided by the payment gateway support team.',
 		];
 		

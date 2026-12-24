@@ -37,6 +37,8 @@ class Gateway {
 
 	public $processor_code = 'knit_pay';
 
+	private static $validated_payment_id = null;
+
 
 	/**
 	 * LatePoint Constructor.
@@ -174,7 +176,15 @@ class Gateway {
 			return $result;
 		}
 
-		if ( PaymentStatus::SUCCESS === $payment->get_status() ) {
+		$payment_is_valid = PaymentStatus::SUCCESS === $payment->get_status()
+			&& 'latepoint' === $payment->get_source()
+			&& (string) $order_intent->intent_key === (string) $payment->get_source_id()
+			&& (float) $payment->get_total_amount()->get_value() === (float) $order_intent->specs_charge_amount
+			&& $payment->get_total_amount()->get_currency()->get_alphabetic_code() === (string) OsSettingsHelper::get_settings_value( 'knit_pay_currency_iso_code' )
+			&& ! empty( $payment->get_transaction_id() );
+
+		if ( $payment_is_valid ) {
+			self::$validated_payment_id = $payment->get_id();
 			$result['status']    = LATEPOINT_STATUS_SUCCESS;
 			$result['processor'] = $this->processor_code;
 			$result['charge_id'] = $payment->get_transaction_id();
@@ -196,18 +206,12 @@ class Gateway {
 	 * @param \OsOrderModel $order
 	 */
 	public static function update_source_id_in_payment( $order ) {
-		if ( empty( $order->id ) ) {
+		if ( empty( $order->id ) || empty( self::$validated_payment_id ) ) {
 			return;
 		}
 
-		$payment_method = $order->get_initial_payment_data_value( 'method' );
-		$payment_token  = $order->get_initial_payment_data_value( 'token' );
-
-		if ( 'knit_pay' !== $payment_method || empty( $payment_token ) ) {
-			return;
-		}
-
-		$payment = new Payment( (int) $payment_token );
+		$payment                    = new Payment( (int) self::$validated_payment_id );
+		self::$validated_payment_id = null;
 		if ( ! $payment->get_id() ) {
 			return;
 		}

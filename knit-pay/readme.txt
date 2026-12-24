@@ -4,7 +4,7 @@ Tags: paypal, razorpay, cashfree, payment, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 9.6.9.2
+Stable tag: 9.6.9.3
 License: GPL-3.0-or-later
 
 Seamlessly integrates 500+ payment gateways, including Cashfree, Instamojo, PayPal, Razorpay, and SSLCommerz, with over 100 WordPress plugins.
@@ -51,7 +51,6 @@ https://www.youtube.com/watch?v=vWxSqhSVCQE
 * PhonePe Payment Gateway
 * Zaakpay/Mobikwik
 * Sodexo/Zeta/Pluxee
-* EBS
 * HDFC Smart Gateway
 * ICICI Eazypay Payment Gateway
 * SBIePay/SBI Bank Payment Gateway

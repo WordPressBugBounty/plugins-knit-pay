@@ -65,6 +65,7 @@ class Integration extends AbstractGatewayIntegration {
 			'title'    => __( 'Secret Key', 'knit-pay-lang' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
+			'required' => true,
 			'tooltip'  => __( 'This is the Secret Key for your EBS merchant Account.', 'knit-pay-lang' ),
 		];
 
